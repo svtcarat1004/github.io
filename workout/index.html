@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>100일 운동 도장판</title>
-<meta name="description" content="스쿼트 · 푸시업 · 크런치를 매일 하나씩 늘려가는 100일 도장판">
+<title>운동 도장판</title>
+<meta name="description" content="스쿼트 · 푸시업 · 크런치를 조금씩 늘려가는 겨울 운동 도장판 (2026.12 ~ 2027.3)">
 <meta name="theme-color" content="#fff6ec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="운동 도장판">
@@ -24,8 +24,16 @@
     --star-edge: #f2a922;
     --sun: #ef7a7a;
     --sat: #6f9be0;
-    --today: #ffd8a8;
-    --stamped-bg: #fff8df;
+    --sq: #e8845f;
+    --pu: #5f8fd6;
+    --done-bg: #fff8df;
+    --yoga: #9b7fd1;
+    --yoga-bg: #f1ebfb;
+    --run: #4fae86;
+    --run-bg: #e6f6ee;
+    --skip: #b3a497;
+    --skip-bg: #f3eee9;
+    --shade: rgba(60, 40, 25, .35);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -40,8 +48,16 @@
       --star-edge: #e09a1a;
       --sun: #ff9a9a;
       --sat: #92b6f0;
-      --today: #6b4f33;
-      --stamped-bg: #463b26;
+      --sq: #ffa27f;
+      --pu: #8fb4f0;
+      --done-bg: #463b26;
+      --yoga: #c3a9f2;
+      --yoga-bg: #3d3550;
+      --run: #7fd3ae;
+      --run-bg: #2c4539;
+      --skip: #9a8c80;
+      --skip-bg: #3a332e;
+      --shade: rgba(0, 0, 0, .55);
     }
   }
   :root[data-theme="dark"] {
@@ -56,8 +72,16 @@
     --star-edge: #e09a1a;
     --sun: #ff9a9a;
     --sat: #92b6f0;
-    --today: #6b4f33;
-    --stamped-bg: #463b26;
+    --sq: #ffa27f;
+    --pu: #8fb4f0;
+    --done-bg: #463b26;
+    --yoga: #c3a9f2;
+    --yoga-bg: #3d3550;
+    --run: #7fd3ae;
+    --run-bg: #2c4539;
+    --skip: #9a8c80;
+    --skip-bg: #3a332e;
+    --shade: rgba(0, 0, 0, .55);
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -68,146 +92,178 @@
     font-family: "Gowun Dodum", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
     padding: 20px 16px calc(40px + env(safe-area-inset-bottom));
   }
+  button { font: inherit; color: inherit; }
   .wrap { max-width: 560px; margin: 0 auto; }
 
-  header { text-align: center; margin-bottom: 18px; }
+  header { text-align: center; margin-bottom: 16px; }
   h1 {
     font-family: "Jua", sans-serif;
     font-weight: 400;
-    font-size: 28px;
+    font-size: 27px;
     margin: 4px 0 6px;
     letter-spacing: -0.5px;
   }
-  .sub { color: var(--ink-soft); font-size: 14px; margin: 0; }
-  .moves { display: flex; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-  .chip {
-    background: var(--card);
-    border: 1.5px solid var(--line);
-    border-radius: 999px;
-    padding: 4px 11px;
-    font-size: 13px;
-  }
+  .sub { color: var(--ink-soft); font-size: 13.5px; margin: 0; line-height: 1.55; }
 
+  /* 오늘 카드 */
   .today {
     background: var(--card);
     border: 2px solid var(--line);
     border-radius: 22px;
-    padding: 16px 18px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    padding: 16px 16px 14px;
     margin-bottom: 14px;
   }
-  .today-info { flex: 1; min-width: 0; }
   .today-label { font-size: 13px; color: var(--ink-soft); }
-  .today-count { font-family: "Jua", sans-serif; font-size: 26px; margin: 2px 0; }
-  .today-count small { font-size: 15px; color: var(--ink-soft); }
-  .today-list { font-size: 13px; color: var(--ink-soft); }
-  .today-btn {
-    flex: none;
-    width: 74px; height: 74px;
-    border-radius: 50%;
-    border: 2.5px dashed var(--accent);
-    background: var(--accent-soft);
-    color: var(--ink);
-    font-family: "Jua", sans-serif;
-    font-size: 15px;
+  .today-reps { display: flex; gap: 8px; margin: 8px 0 12px; }
+  .rep {
+    flex: 1;
+    border-radius: 14px;
+    padding: 8px 6px;
+    text-align: center;
+    background: var(--bg);
+  }
+  .rep b { display: block; font-family: "Jua", sans-serif; font-weight: 400; font-size: 26px; line-height: 1.1; }
+  .rep span { font-size: 12px; color: var(--ink-soft); }
+  .rep.sq b { color: var(--sq); }
+  .rep.pu b { color: var(--pu); }
+  .today-note { font-size: 12.5px; color: var(--ink-soft); margin: -4px 0 10px; }
+
+  .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .choice {
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    border-radius: 14px;
+    padding: 8px 2px 7px;
     cursor: pointer;
-    display: grid; place-items: center;
-    transition: transform .15s;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 13px;
+    transition: transform .12s;
   }
-  .today-btn:active { transform: scale(.94); }
-  .today-btn.done { border-style: solid; border-color: var(--star-edge); background: var(--stamped-bg); }
-  .today-btn svg { width: 46px; height: 46px; }
+  .choice:active { transform: scale(.95); }
+  .choice .ic { width: 30px; height: 30px; display: grid; place-items: center; font-size: 20px; }
+  .choice .ic svg { width: 30px; height: 30px; }
+  .choice.on[data-s="done"] { background: var(--done-bg); border-color: var(--star-edge); }
+  .choice.on[data-s="yoga"] { background: var(--yoga-bg); border-color: var(--yoga); }
+  .choice.on[data-s="run"] { background: var(--run-bg); border-color: var(--run); }
+  .choice.on[data-s="skip"] { background: var(--skip-bg); border-color: var(--skip); }
 
-  .progress { margin-bottom: 16px; }
-  .progress-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
-  .progress-top b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 16px; }
-  .bar { height: 12px; border-radius: 999px; background: var(--card); border: 1.5px solid var(--line); overflow: hidden; }
-  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--star)); border-radius: 999px; transition: width .4s; }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
+  /* 월 이동 */
+  .month-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 6px 0 10px;
   }
+  .month-nav h2 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 21px; margin: 0; }
+  .nav-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .nav-btn:disabled { opacity: .3; cursor: default; }
+
+  .legend { display: flex; justify-content: center; gap: 12px; font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+
+  /* 달력 */
+  .dow-row, .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .dow-row { margin-bottom: 4px; }
+  .dow-row span { text-align: center; font-size: 12px; color: var(--ink-soft); }
+  .dow-row span:first-child { color: var(--sun); }
+  .dow-row span:last-child { color: var(--sat); }
+
   .cell {
     position: relative;
-    aspect-ratio: 1 / 1.22;
+    min-height: 66px;
     background: var(--card);
     border: 1.5px solid var(--line);
-    border-radius: 16px;
-    padding: 6px 4px 5px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
+    border-radius: 12px;
+    padding: 4px 2px;
+    display: flex; flex-direction: column; align-items: center;
     cursor: pointer;
-    user-select: none;
-    color: var(--ink);
-    font: inherit;
     overflow: hidden;
     transition: transform .12s;
   }
-  .cell:active { transform: scale(.95); }
-  .cell.is-today { border: 2.5px solid var(--accent); background: var(--accent-soft); }
-  .cell.stamped { background: var(--stamped-bg); }
-  .cell.future { opacity: .78; }
-  .date { font-size: 12px; line-height: 1.2; text-align: center; white-space: nowrap; }
-  .date .dow { font-size: 11px; color: var(--ink-soft); }
-  .cell.sun .dow { color: var(--sun); }
-  .cell.sat .dow { color: var(--sat); }
-  .reps {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    font-family: "Jua", sans-serif;
-    font-size: 16px;
-    line-height: 1;
-  }
-  .reps .r { display: flex; align-items: baseline; gap: 3px; white-space: nowrap; }
-  .reps em {
-    font-family: "Gowun Dodum", sans-serif;
-    font-style: normal;
-    font-size: 9.5px;
-    color: var(--ink-soft);
-  }
-  .day-no { font-size: 9.5px; color: var(--ink-soft); }
+  .cell:active { transform: scale(.94); }
+  .cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .cell.out { opacity: .35; cursor: default; }
+  .cell.is-today { border: 2.5px solid var(--accent); }
+  .cell .d { font-size: 12px; line-height: 1.2; }
+  .cell.sun .d { color: var(--sun); }
+  .cell.sat .d { color: var(--sat); }
+  .cell .n { font-family: "Jua", sans-serif; font-size: 13.5px; line-height: 1.15; }
+  .cell .n.sq { color: var(--sq); margin-top: 2px; }
+  .cell .n.pu { color: var(--pu); }
+  .cell.s-done { background: var(--done-bg); }
+  .cell.s-yoga { background: var(--yoga-bg); }
+  .cell.s-run { background: var(--run-bg); }
+  .cell.s-skip { background: var(--skip-bg); }
+  .cell.s-yoga .n, .cell.s-run .n, .cell.s-skip .n { display: none; }
+  .cell.s-done .n { opacity: .45; }
 
   .stamp {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
+    position: absolute; left: 0; right: 0; bottom: 3px; top: 18px;
+    display: grid; place-items: center;
     pointer-events: none;
   }
-  .stamp svg {
-    width: 78%;
-    height: 78%;
-    transform: rotate(-12deg);
-    filter: drop-shadow(0 2px 0 rgba(0,0,0,.08));
+  .stamp svg { width: 34px; height: 34px; transform: rotate(-12deg); }
+  .stamp .em {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 19px;
+    border: 2px solid currentColor;
+    transform: rotate(-10deg);
+    background: var(--card);
   }
-  .stamp.pop svg { animation: pop .38s cubic-bezier(.3,1.6,.5,1); }
+  .s-yoga .stamp { color: var(--yoga); }
+  .s-run .stamp { color: var(--run); }
+  .s-skip .stamp { color: var(--skip); }
+  .stamp.pop > * { animation: pop .38s cubic-bezier(.3,1.6,.5,1); }
   @keyframes pop {
     0% { transform: scale(1.8) rotate(-30deg); opacity: 0; }
     100% { transform: scale(1) rotate(-12deg); opacity: 1; }
   }
-  .cell.stamped .reps, .cell.stamped .day-no { opacity: .55; }
 
-  .month {
-    grid-column: 1 / -1;
-    font-family: "Jua", sans-serif;
-    font-size: 16px;
-    margin: 10px 2px 0;
-    color: var(--ink-soft);
+  /* 통계 */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    margin-top: 14px;
   }
-  .month:first-child { margin-top: 0; }
+  .stat {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+    text-align: center; padding: 8px 2px;
+    font-size: 12px; color: var(--ink-soft);
+  }
+  .stat b { display: block; font-family: "Jua", sans-serif; font-weight: 400; font-size: 20px; color: var(--ink); }
+  .stats-title { font-size: 13px; color: var(--ink-soft); margin: 16px 2px -8px; }
 
-  footer { text-align: center; color: var(--ink-soft); font-size: 12px; margin-top: 22px; line-height: 1.6; }
-  footer button {
+  footer { text-align: center; color: var(--ink-soft); font-size: 12px; margin-top: 22px; line-height: 1.7; }
+
+  /* 선택 시트 */
+  .sheet-bg {
+    position: fixed; inset: 0; background: var(--shade);
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+    z-index: 10;
+  }
+  .sheet-bg.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--card);
+    border-radius: 24px 24px 0 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    transform: translateY(105%); transition: transform .25s, visibility .25s;
+    visibility: hidden;
+    z-index: 11;
+    max-width: 560px; margin: 0 auto;
+  }
+  .sheet.open { transform: translateY(0); visibility: visible; }
+  .sheet h3 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 19px; margin: 0 0 4px; text-align: center; }
+  .sheet .sheet-sub { text-align: center; font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; }
+  .sheet .clear {
+    display: block; margin: 12px auto 0;
     background: none; border: 1.5px solid var(--line); color: var(--ink-soft);
-    border-radius: 999px; padding: 5px 12px; font: inherit; cursor: pointer; margin-top: 6px;
+    border-radius: 999px; padding: 6px 16px; cursor: pointer;
   }
 
   .toast {
@@ -216,173 +272,280 @@
     background: var(--ink); color: var(--bg);
     padding: 10px 18px; border-radius: 999px; font-size: 14px;
     opacity: 0; transition: .25s; pointer-events: none; white-space: nowrap;
+    z-index: 20;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 360px) {
-    .grid { gap: 6px; }
-    .reps { font-size: 14px; }
-    .date { font-size: 11px; }
+    .dow-row, .cal { gap: 3px; }
+    .cell { min-height: 60px; }
+    .cell .n { font-size: 12px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div style="font-size:34px">🏋️‍♀️</div>
-    <h1>100일 운동 도장판</h1>
-    <p class="sub">스쿼트·크런치는 매일 +1, 푸시업은 3일마다 +1</p>
-    <div class="moves">
-      <span class="chip">① 스쿼트</span>
-      <span class="chip">② 푸시업</span>
-      <span class="chip">③ 크런치</span>
-    </div>
+    <div style="font-size:32px">🏋️‍♀️</div>
+    <h1>겨울 운동 도장판</h1>
+    <p class="sub">2026.12.1 ~ 2027.3.31<br>스쿼트·크런치 50개, 푸시업 20개부터 시작<br>스쿼트·크런치는 하루 +1, 푸시업은 3번에 +1</p>
   </header>
 
   <section class="today" id="today"></section>
 
-  <section class="progress">
-    <div class="progress-top"><span>모은 도장</span><span><b id="count">0</b> / 100</span></div>
-    <div class="bar"><i id="bar"></i></div>
-  </section>
+  <div class="month-nav">
+    <button type="button" class="nav-btn" id="prev" aria-label="이전 달">‹</button>
+    <h2 id="monthTitle"></h2>
+    <button type="button" class="nav-btn" id="next" aria-label="다음 달">›</button>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--sq)"></i>스쿼트·크런치</span>
+    <span><i style="background:var(--pu)"></i>푸시업</span>
+  </div>
+  <div class="dow-row"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+  <section class="cal" id="cal"></section>
 
-  <section class="grid" id="grid"></section>
+  <p class="stats-title" id="statsTitle"></p>
+  <section class="stats" id="stats"></section>
 
   <footer>
-    칸을 터치하면 ⭐ 도장이 찍히고, 다시 터치하면 지워져요.<br>
-    기록은 이 기기의 브라우저에 저장돼요.<br>
-    <button type="button" id="jump">오늘 칸으로 이동</button>
+    날짜를 터치해서 완료 · 요가 · 러닝 · 못함 중에 골라요.<br>
+    요가 · 러닝 · 못함인 날은 개수가 늘지 않고 다음 날로 넘어가요.<br>
+    기록은 이 기기의 브라우저에 저장돼요.
   </footer>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <h3 id="sheetTitle"></h3>
+  <div class="sheet-sub" id="sheetSub"></div>
+  <div class="choices" id="sheetChoices"></div>
+  <button type="button" class="clear" id="sheetClear">기록 지우기</button>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
 (function () {
-  var START = new Date(2026, 9, 16); // 2026-10-16
-  var DAYS = 100;
-  var BASE = 10;
-  // 스쿼트·크런치는 매일 1개씩, 푸시업은 3일마다 1개씩 늘어남
-  function daily(i) { return BASE + i; }
-  function pushup(i) { return BASE + Math.floor(i / 3); }
-  var KEY = 'workout100-stamps-20261016';
+  var START = new Date(2026, 11, 1);  // 2026-12-01
+  var END = new Date(2027, 2, 31);    // 2027-03-31
+  var DAYS = Math.round((END - START) / 86400000) + 1;
+  var SQ_BASE = 50;  // 스쿼트·크런치 시작 개수
+  var PU_BASE = 20;  // 푸시업 시작 개수
+  var KEY = 'workout-winter-20261201';
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  var CHEERS = ['오늘도 해냈어요! 🎉', '멋져요 💪', '한 칸 더 가까워졌어요 ✨', '꾸준함이 최고예요 🌱', '수고했어요 ☕'];
 
-  var STAR = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L62 36 L94 38 L69 58 L77 90 L50 72 L23 90 L31 58 L6 38 L38 36 Z" fill="var(--star)" stroke="var(--star-edge)" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="50" r="3.6" fill="var(--ink)"/><circle cx="60" cy="50" r="3.6" fill="var(--ink)"/><path d="M43 59 Q50 65 57 59" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="58" r="3.5" fill="#ff9f8a" opacity=".6"/><circle cx="67" cy="58" r="3.5" fill="#ff9f8a" opacity=".6"/></svg>';
+  var STAR = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L62 36 L94 38 L69 58 L77 90 L50 72 L23 90 L31 58 L6 38 L38 36 Z" fill="var(--star)" stroke="var(--star-edge)" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="50" r="3.6" fill="#5a4636"/><circle cx="60" cy="50" r="3.6" fill="#5a4636"/><path d="M43 59 Q50 65 57 59" fill="none" stroke="#5a4636" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="58" r="3.5" fill="#ff9f8a" opacity=".6"/><circle cx="67" cy="58" r="3.5" fill="#ff9f8a" opacity=".6"/></svg>';
+  var TYPES = {
+    done: { label: '완료', stamp: STAR, cheer: '오늘도 해냈어요! ⭐' },
+    yoga: { label: '요가', emoji: '🧘‍♀️', cheer: '요가로 몸 풀었어요 🧘‍♀️' },
+    run:  { label: '러닝', emoji: '🏃‍♀️', cheer: '러닝 수고했어요 🏃‍♀️' },
+    skip: { label: '못함', emoji: '💤', cheer: '쉬어가는 날도 괜찮아요 💤' }
+  };
+  var ORDER = ['done', 'yoga', 'run', 'skip'];
 
-  var stamps = load();
+  function stampHtml(s) {
+    var t = TYPES[s];
+    return t.stamp || '<span class="em">' + t.emoji + '</span>';
+  }
+  function iconHtml(s) {
+    var t = TYPES[s];
+    return t.stamp || t.emoji;
+  }
 
+  // ---- 저장 ----
+  var marks = load();
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
-      var arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
+      var obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch (e) { return {}; }
   }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(stamps)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {}
   }
-  function has(i) { return stamps.indexOf(i) !== -1; }
 
+  // ---- 날짜 ----
   function dateOf(i) { return new Date(START.getFullYear(), START.getMonth(), START.getDate() + i); }
+  function indexOf(d) { return Math.round((d - START) / 86400000); }
   function todayIndex() {
-    var now = new Date();
-    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return Math.round((t - START) / 86400000);
+    var n = new Date();
+    return indexOf(new Date(n.getFullYear(), n.getMonth(), n.getDate()));
   }
 
-  var grid = document.getElementById('grid');
-  var cells = [];
-
-  function build() {
-    var ti = todayIndex();
-    var lastMonth = -1;
+  // ---- 개수 계산 ----
+  // 요가·러닝·못함으로 표시된 날은 단계가 오르지 않고 같은 개수가 다음 날로 넘어간다.
+  // 완료했거나 아직 표시하지 않은 날은 다음 날 한 단계 오른다.
+  function levels() {
+    var lv = [], k = 0;
     for (var i = 0; i < DAYS; i++) {
-      var d = dateOf(i);
-      if (d.getMonth() !== lastMonth) {
-        lastMonth = d.getMonth();
-        var m = document.createElement('div');
-        m.className = 'month';
-        m.textContent = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월';
-        grid.appendChild(m);
-      }
+      lv.push(k);
+      var s = marks[i];
+      if (s !== 'yoga' && s !== 'run' && s !== 'skip') k++;
+    }
+    return lv;
+  }
+  function sq(k) { return SQ_BASE + k; }
+  function pu(k) { return PU_BASE + Math.floor(k / 3); }
+
+  // ---- 월 이동 ----
+  var FIRST_M = { y: START.getFullYear(), m: START.getMonth() };
+  var LAST_M = { y: END.getFullYear(), m: END.getMonth() };
+  function mkey(y, m) { return y * 12 + m; }
+  var view = (function () {
+    var t = new Date(), k = mkey(t.getFullYear(), t.getMonth());
+    if (k < mkey(FIRST_M.y, FIRST_M.m)) return { y: FIRST_M.y, m: FIRST_M.m };
+    if (k > mkey(LAST_M.y, LAST_M.m)) return { y: LAST_M.y, m: LAST_M.m };
+    return { y: t.getFullYear(), m: t.getMonth() };
+  })();
+
+  document.getElementById('prev').addEventListener('click', function () { shiftMonth(-1); });
+  document.getElementById('next').addEventListener('click', function () { shiftMonth(1); });
+  function shiftMonth(delta) {
+    var k = mkey(view.y, view.m) + delta;
+    if (k < mkey(FIRST_M.y, FIRST_M.m) || k > mkey(LAST_M.y, LAST_M.m)) return;
+    view = { y: Math.floor(k / 12), m: k % 12 };
+    renderMonth();
+  }
+
+  // ---- 그리기 ----
+  var popIndex = -1;
+
+  function renderMonth() {
+    var lv = levels();
+    var ti = todayIndex();
+    document.getElementById('monthTitle').textContent = view.y + '년 ' + (view.m + 1) + '월';
+    var k = mkey(view.y, view.m);
+    document.getElementById('prev').disabled = k <= mkey(FIRST_M.y, FIRST_M.m);
+    document.getElementById('next').disabled = k >= mkey(LAST_M.y, LAST_M.m);
+
+    var cal = document.getElementById('cal');
+    cal.innerHTML = '';
+    var first = new Date(view.y, view.m, 1);
+    var days = new Date(view.y, view.m + 1, 0).getDate();
+    for (var b = 0; b < first.getDay(); b++) {
+      var e = document.createElement('div');
+      e.className = 'cell empty';
+      cal.appendChild(e);
+    }
+    var cnt = { done: 0, yoga: 0, run: 0, skip: 0 };
+    for (var day = 1; day <= days; day++) {
+      var d = new Date(view.y, view.m, day);
+      var i = indexOf(d);
       var c = document.createElement('button');
       c.type = 'button';
       c.className = 'cell';
       var dw = d.getDay();
       if (dw === 0) c.classList.add('sun');
       if (dw === 6) c.classList.add('sat');
-      if (i === ti) c.classList.add('is-today');
-      if (i > ti) c.classList.add('future');
-      c.setAttribute('aria-label', (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW[dw] + '요일, 스쿼트·크런치 ' + daily(i) + '개, 푸시업 ' + pushup(i) + '개');
-      c.innerHTML =
-        '<span class="date">' + (d.getMonth() + 1) + '/' + d.getDate() + ' <span class="dow">' + DOW[dw] + '</span></span>' +
-        '<span class="reps"><span class="r"><em>스·크</em>' + daily(i) + '</span><span class="r"><em>푸시업</em>' + pushup(i) + '</span></span>' +
-        '<span class="day-no">DAY ' + (i + 1) + '</span>' +
-        '<span class="stamp"></span>';
-      c.addEventListener('click', toggle.bind(null, i));
-      grid.appendChild(c);
-      cells.push(c);
+      var html = '<span class="d">' + day + '</span>';
+      if (i < 0 || i >= DAYS) {
+        c.classList.add('out');
+        c.disabled = true;
+      } else {
+        if (i === ti) c.classList.add('is-today');
+        var s = marks[i];
+        if (s) { c.classList.add('s-' + s); cnt[s]++; }
+        html += '<span class="n sq">' + sq(lv[i]) + '</span><span class="n pu">' + pu(lv[i]) + '</span>';
+        if (s) html += '<span class="stamp' + (i === popIndex ? ' pop' : '') + '">' + stampHtml(s) + '</span>';
+        c.setAttribute('aria-label', (d.getMonth() + 1) + '월 ' + day + '일 ' + DOW[dw] + '요일, 스쿼트·크런치 ' + sq(lv[i]) + '개, 푸시업 ' + pu(lv[i]) + '개' + (s ? ', ' + TYPES[s].label : ''));
+        c.addEventListener('click', openSheet.bind(null, i));
+      }
+      c.innerHTML = html;
+      cal.appendChild(c);
     }
+    popIndex = -1;
+
+    document.getElementById('statsTitle').textContent = (view.m + 1) + '월 기록';
+    document.getElementById('stats').innerHTML = ORDER.map(function (s) {
+      return '<div class="stat"><b>' + cnt[s] + '</b>' + TYPES[s].label + '</div>';
+    }).join('');
   }
 
-  function paintCell(i, animate) {
-    var c = cells[i];
-    var s = c.querySelector('.stamp');
-    if (has(i)) {
-      c.classList.add('stamped');
-      s.innerHTML = STAR;
-      s.classList.toggle('pop', !!animate);
-    } else {
-      c.classList.remove('stamped');
-      s.innerHTML = '';
-      s.classList.remove('pop');
-    }
+  function choicesHtml(i) {
+    return ORDER.map(function (s) {
+      return '<button type="button" class="choice' + (marks[i] === s ? ' on' : '') + '" data-s="' + s + '">' +
+        '<span class="ic">' + iconHtml(s) + '</span>' + TYPES[s].label + '</button>';
+    }).join('');
+  }
+  function bindChoices(box, i) {
+    Array.prototype.forEach.call(box.querySelectorAll('.choice'), function (b) {
+      b.addEventListener('click', function () { setMark(i, b.getAttribute('data-s')); });
+    });
   }
 
-  function paintSummary() {
-    var n = stamps.length;
-    document.getElementById('count').textContent = n;
-    document.getElementById('bar').style.width = n + '%';
-
-    var ti = todayIndex();
+  function renderToday() {
     var box = document.getElementById('today');
+    var ti = todayIndex();
     if (ti < 0) {
-      box.innerHTML = '<div class="today-info"><div class="today-label">곧 시작해요</div><div class="today-count">D-' + (-ti) + '</div><div class="today-list">10월 16일부터 각 10개로 시작!</div></div>';
+      box.innerHTML = '<div class="today-label">곧 시작해요 · D-' + (-ti) + '</div><div class="today-reps"><div class="rep sq"><b>50</b><span>스쿼트·크런치</span></div><div class="rep pu"><b>20</b><span>푸시업</span></div></div>';
       return;
     }
     if (ti >= DAYS) {
-      box.innerHTML = '<div class="today-info"><div class="today-label">100일 챌린지 완료</div><div class="today-count">⭐ ' + n + '개 <small>도장</small></div><div class="today-list">정말 수고 많았어요!</div></div>';
+      var n = 0;
+      for (var key in marks) if (marks[key] === 'done') n++;
+      box.innerHTML = '<div class="today-label">챌린지 완료!</div><div class="today-reps"><div class="rep sq"><b>⭐ ' + n + '</b><span>완료한 날</span></div></div><div class="today-note">겨울 내내 정말 수고 많았어요.</div>';
       return;
     }
-    var reps = daily(ti), push = pushup(ti);
-    var done = has(ti);
+    var lv = levels()[ti];
+    var d = dateOf(ti);
+    var left = 3 - lv % 3;
     box.innerHTML =
-      '<div class="today-info">' +
-        '<div class="today-label">오늘은 DAY ' + (ti + 1) + '</div>' +
-        '<div class="today-count"><small>스쿼트·크런치</small> ' + reps + ' <small>푸시업</small> ' + push + '</div>' +
-        '<div class="today-list">' + (ti % 3 === 2 ? '내일부터 푸시업 +1 💪' : '푸시업은 ' + (3 - ti % 3) + '일 뒤에 +1') + '</div>' +
+      '<div class="today-label">오늘 · ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW[d.getDay()] + '요일</div>' +
+      '<div class="today-reps">' +
+        '<div class="rep sq"><b>' + sq(lv) + '</b><span>스쿼트</span></div>' +
+        '<div class="rep pu"><b>' + pu(lv) + '</b><span>푸시업</span></div>' +
+        '<div class="rep sq"><b>' + sq(lv) + '</b><span>크런치</span></div>' +
       '</div>' +
-      '<button type="button" class="today-btn' + (done ? ' done' : '') + '" id="todayBtn" aria-label="오늘 도장 찍기">' +
-        (done ? STAR : '도장<br>쾅!') +
-      '</button>';
-    document.getElementById('todayBtn').addEventListener('click', function () { toggle(ti); });
+      '<div class="today-note">' + (left === 1 ? '이번에 완료하면 다음엔 푸시업 +1 💪' : '푸시업은 완료 ' + left + '번 뒤에 +1') + '</div>' +
+      '<div class="choices" id="todayChoices">' + choicesHtml(ti) + '</div>';
+    bindChoices(document.getElementById('todayChoices'), ti);
   }
 
-  function toggle(i) {
-    var pos = stamps.indexOf(i);
-    if (pos === -1) {
-      stamps.push(i);
-      toast(i === todayIndex() ? CHEERS[Math.floor(Math.random() * CHEERS.length)] : 'DAY ' + (i + 1) + ' 도장 꾹 ⭐');
+  function renderAll() { renderToday(); renderMonth(); }
+
+  // ---- 표시하기 ----
+  function setMark(i, s) {
+    if (s && marks[i] === s) { closeSheet(); return; }
+    if (s) {
+      marks[i] = s;
+      popIndex = i;
+      toast(i === todayIndex() ? TYPES[s].cheer : (dateOf(i).getMonth() + 1) + '/' + dateOf(i).getDate() + ' ' + TYPES[s].label + ' 도장 꾹');
       if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
     } else {
-      stamps.splice(pos, 1);
-      toast('DAY ' + (i + 1) + ' 도장을 지웠어요');
+      delete marks[i];
+      toast('기록을 지웠어요');
     }
     save();
-    paintCell(i, pos === -1);
-    paintSummary();
+    closeSheet();
+    renderAll();
   }
+
+  var sheet = document.getElementById('sheet');
+  var sheetBg = document.getElementById('sheetBg');
+  var sheetIndex = -1;
+  function openSheet(i) {
+    sheetIndex = i;
+    var d = dateOf(i), lv = levels()[i];
+    document.getElementById('sheetTitle').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW[d.getDay()] + '요일';
+    document.getElementById('sheetSub').textContent = '스쿼트 ' + sq(lv) + ' · 푸시업 ' + pu(lv) + ' · 크런치 ' + sq(lv);
+    var box = document.getElementById('sheetChoices');
+    box.innerHTML = choicesHtml(i);
+    bindChoices(box, i);
+    document.getElementById('sheetClear').style.display = marks[i] ? '' : 'none';
+    sheet.classList.add('open');
+    sheetBg.classList.add('open');
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    sheetBg.classList.remove('open');
+    sheetIndex = -1;
+  }
+  sheetBg.addEventListener('click', closeSheet);
+  document.getElementById('sheetClear').addEventListener('click', function () {
+    if (sheetIndex >= 0) setMark(sheetIndex, null);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
 
   var toastTimer;
   function toast(msg) {
@@ -393,15 +556,7 @@
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1500);
   }
 
-  function jumpToToday() {
-    var ti = todayIndex();
-    if (ti >= 0 && ti < DAYS) cells[ti].scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  document.getElementById('jump').addEventListener('click', jumpToToday);
-
-  build();
-  for (var i = 0; i < DAYS; i++) paintCell(i, false);
-  paintSummary();
+  renderAll();
 })();
 </script>
 </body>
