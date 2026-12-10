@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fff6ec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="운동 도장판">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💪</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
@@ -141,7 +141,6 @@
   }
   .choice:active { transform: scale(.95); }
   .choice .ic { width: 30px; height: 30px; display: grid; place-items: center; font-size: 20px; }
-  .choice .ic svg { width: 30px; height: 30px; }
   .choice.on[data-s="done"] { background: var(--done-bg); border-color: var(--star-edge); }
   .choice.on[data-s="yoga"] { background: var(--yoga-bg); border-color: var(--yoga); }
   .choice.on[data-s="run"] { background: var(--run-bg); border-color: var(--run); }
@@ -207,7 +206,6 @@
     display: grid; place-items: center;
     pointer-events: none;
   }
-  .stamp svg { width: 34px; height: 34px; transform: rotate(-12deg); }
   .stamp .em {
     width: 32px; height: 32px; border-radius: 50%;
     display: grid; place-items: center;
@@ -216,6 +214,7 @@
     transform: rotate(-10deg);
     background: var(--card);
   }
+  .s-done .stamp { color: var(--star-edge); }
   .s-yoga .stamp { color: var(--yoga); }
   .s-run .stamp { color: var(--run); }
   .s-skip .stamp { color: var(--skip); }
@@ -334,23 +333,15 @@
   var KEY = 'workout-winter-20261201';
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
-  var STAR = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L62 36 L94 38 L69 58 L77 90 L50 72 L23 90 L31 58 L6 38 L38 36 Z" fill="var(--star)" stroke="var(--star-edge)" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="50" r="3.6" fill="#5a4636"/><circle cx="60" cy="50" r="3.6" fill="#5a4636"/><path d="M43 59 Q50 65 57 59" fill="none" stroke="#5a4636" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="58" r="3.5" fill="#ff9f8a" opacity=".6"/><circle cx="67" cy="58" r="3.5" fill="#ff9f8a" opacity=".6"/></svg>';
   var TYPES = {
-    done: { label: '완료', stamp: STAR, cheer: '오늘도 해냈어요! ⭐' },
+    done: { label: '완료', emoji: '💪', cheer: '오늘도 해냈어요! 💪' },
     yoga: { label: '요가', emoji: '🧘‍♀️', cheer: '요가로 몸 풀었어요 🧘‍♀️' },
     run:  { label: '러닝', emoji: '🏃‍♀️', cheer: '러닝 수고했어요 🏃‍♀️' },
     skip: { label: '못함', emoji: '💤', cheer: '쉬어가는 날도 괜찮아요 💤' }
   };
   var ORDER = ['done', 'yoga', 'run', 'skip'];
 
-  function stampHtml(s) {
-    var t = TYPES[s];
-    return t.stamp || '<span class="em">' + t.emoji + '</span>';
-  }
-  function iconHtml(s) {
-    var t = TYPES[s];
-    return t.stamp || t.emoji;
-  }
+  function stampHtml(s) { return '<span class="em">' + TYPES[s].emoji + '</span>'; }
 
   // ---- 저장 ----
   var marks = load();
@@ -465,7 +456,7 @@
   function choicesHtml(i) {
     return ORDER.map(function (s) {
       return '<button type="button" class="choice' + (marks[i] === s ? ' on' : '') + '" data-s="' + s + '">' +
-        '<span class="ic">' + iconHtml(s) + '</span>' + TYPES[s].label + '</button>';
+        '<span class="ic">' + TYPES[s].emoji + '</span>' + TYPES[s].label + '</button>';
     }).join('');
   }
   function bindChoices(box, i) {
@@ -484,7 +475,7 @@
     if (ti >= DAYS) {
       var n = 0;
       for (var key in marks) if (marks[key] === 'done') n++;
-      box.innerHTML = '<div class="today-label">챌린지 완료!</div><div class="today-reps"><div class="rep sq"><b>⭐ ' + n + '</b><span>완료한 날</span></div></div><div class="today-note">겨울 내내 정말 수고 많았어요.</div>';
+      box.innerHTML = '<div class="today-label">챌린지 완료!</div><div class="today-reps"><div class="rep sq"><b>💪 ' + n + '</b><span>완료한 날</span></div></div><div class="today-note">겨울 내내 정말 수고 많았어요.</div>';
       return;
     }
     var lv = levels()[ti];
